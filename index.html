@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>みやじま｜制作物まとめ（業務効率化・Web制作）</title>
+<meta name="description" content="Googleスプレッドシート・GASでの業務自動化、スマホ向けLP、診断コンテンツなどの制作物をまとめています。">
+<style>
+  :root{--main:#2f7d6d;--main-dark:#235f53;--accent:#f2a33a;--text:#2b2b2b;--sub:#666;--bg:#f7f5f0;--white:#fff;--border:#e3ded3}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif;color:var(--text);background:var(--bg);line-height:1.75;-webkit-text-size-adjust:100%}
+  a{color:inherit}
+  .wrap{max-width:960px;margin:0 auto;padding:0 20px}
+
+  .hero{background:linear-gradient(160deg,#3a8f7e,#235f53);color:#fff;padding:48px 0 40px}
+  .hero small{font-size:13px;letter-spacing:.12em;opacity:.85}
+  .hero h1{font-size:30px;line-height:1.4;margin:6px 0 10px}
+  .hero p{max-width:640px;opacity:.95}
+  .skills{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;list-style:none}
+  .skills li{background:rgba(255,255,255,.15);border-radius:999px;padding:4px 12px;font-size:13px;font-weight:700}
+
+  section{padding:44px 0}
+  h2{font-size:22px;margin-bottom:6px}
+  .sec-lead{color:var(--sub);font-size:14.5px;margin-bottom:22px}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px}
+  .card{background:var(--white);border:1px solid var(--border);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+  .thumb{aspect-ratio:4/3;background:#eae6dd;display:grid;place-items:center;overflow:hidden;border-bottom:1px solid var(--border)}
+  .thumb img{width:100%;height:100%;object-fit:cover;object-position:top}
+  .thumb .icon{font-size:56px}
+  .thumb.sheet{background:linear-gradient(135deg,#e8f3f0,#fdf3e1)}
+  .body{padding:16px;display:flex;flex-direction:column;flex:1}
+  .tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+  .tag{font-size:11.5px;font-weight:700;color:var(--main-dark);background:#e8f3f0;border-radius:4px;padding:1px 8px}
+  .card h3{font-size:16.5px;line-height:1.5;margin-bottom:6px}
+  .card p{font-size:14px;color:var(--sub);flex:1}
+  .card ul{font-size:13.5px;color:var(--sub);padding-left:1.1em;margin-top:6px}
+  .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .links a{font-size:13.5px;font-weight:700;text-decoration:none;border:2px solid var(--main);color:var(--main-dark);border-radius:999px;padding:5px 14px}
+  .links a.primary{background:var(--main);color:#fff}
+  .links a:hover{opacity:.85}
+
+  .services{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px;list-style:none}
+  .services a{display:block;background:var(--white);border:1px solid var(--border);border-radius:12px;padding:14px 16px;text-decoration:none;font-weight:700;font-size:15px}
+  .services a span{display:block;font-weight:400;font-size:13px;color:var(--sub)}
+  .services a:hover{border-color:var(--main)}
+
+  .policy{background:var(--white);border:1px solid var(--border);border-radius:14px;padding:20px}
+  .policy li{list-style:none;padding-left:1.4em;position:relative;margin-bottom:6px}
+  .policy li::before{content:"✓";position:absolute;left:0;color:var(--main);font-weight:700}
+  .contact{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+  .contact a{flex:1 1 220px;text-align:center;text-decoration:none;font-weight:700;border-radius:999px;padding:12px;background:var(--main);color:#fff}
+  .contact a.cw{background:var(--white);color:var(--main-dark);border:2px solid var(--main)}
+  footer{text-align:center;font-size:12px;color:var(--sub);padding:28px 0 36px}
+</style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <small>PORTFOLIO</small>
+      <h1>みやじま｜業務効率化とWeb制作</h1>
+      <p>会社員のWebエンジニアです。副業で、スプレッドシートの自動化や、スマホ向けのWebページ制作をお手伝いしています。「まず小さく作って確かめてから進める」ことを大切にしています。</p>
+      <ul class="skills">
+        <li>Googleスプレッドシート</li><li>Google Apps Script</li><li>Python</li><li>TypeScript</li><li>React</li><li>HTML / CSS</li><li>生成AIの活用</li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <section id="works">
+      <div class="wrap">
+        <h2>制作物</h2>
+        <p class="sec-lead">どれも個人で制作したものです。Webの2作品は架空の店舗を題材にしたサンプルで、実際に動かして確かめられます。</p>
+        <div class="grid">
+
+          <article class="card">
+            <div class="thumb"><img src="lp.webp" alt="不用品回収サービスのスマホ向けLPの画面" width="390" height="520" loading="lazy"></div>
+            <div class="body">
+              <div class="tags"><span class="tag">Web</span><span class="tag">HTML / CSS</span><span class="tag">スマホ向け</span></div>
+              <h3>不用品回収サービスのスマホ向けLP</h3>
+              <p>集客用のランディングページを想定したサンプルです。</p>
+              <ul>
+                <li>画面下に固定される電話・LINEボタン</li>
+                <li>タップするとすぐ発信できる電話ボタン</li>
+                <li>ハンバーガーメニュー、よくある質問の開閉</li>
+              </ul>
+              <div class="links"><a class="primary" href="https://nmiyajim.github.io/lp-sample-kotori/" target="_blank" rel="noopener">ページを見る</a><a href="https://github.com/nmiyajim/lp-sample-kotori" target="_blank" rel="noopener">コード</a></div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="thumb"><img src="shindan.webp" alt="お片付けタイプ診断の結果画面" width="390" height="520" loading="lazy"></div>
+            <div class="body">
+              <div class="tags"><span class="tag">Web</span><span class="tag">JavaScript</span><span class="tag">診断コンテンツ</span></div>
+              <h3>お片付けタイプ診断</h3>
+              <p>7つの質問に答えると、6タイプから結果が出る診断Webアプリです。</p>
+              <ul>
+                <li>結果画像の自動生成（PNGで保存）</li>
+                <li>SNSシェアと、シェアされた結果の表示</li>
+                <li>質問・タイプ・配点を設定データで変更可能</li>
+              </ul>
+              <div class="links"><a class="primary" href="https://nmiyajim.github.io/shindan-sample/" target="_blank" rel="noopener">診断してみる</a><a href="https://github.com/nmiyajim/shindan-sample" target="_blank" rel="noopener">コード</a></div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="thumb sheet"><span class="icon" aria-hidden="true">📊</span></div>
+            <div class="body">
+              <div class="tags"><span class="tag">GAS</span><span class="tag">スプレッドシート</span></div>
+              <h3>副業の収支管理シート＋GASアドオン</h3>
+              <p>収入と経費を記録するシートに、入力と月次報告の自動化を加えました。自分で使っています。</p>
+              <ul>
+                <li>サイドバーの入力フォーム</li>
+                <li>毎月1日に先月の収支レポートを自動メール</li>
+              </ul>
+              <div class="links"><a class="primary" href="https://github.com/nmiyajim/side-business-sheet-gas" target="_blank" rel="noopener">コード</a></div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="thumb sheet"><span class="icon" aria-hidden="true">📨</span></div>
+            <div class="body">
+              <div class="tags"><span class="tag">GAS</span><span class="tag">Googleフォーム</span></div>
+              <h3>問い合わせ・予約管理シート</h3>
+              <p>Googleフォームの回答を、受付番号つきで一覧に登録します。</p>
+              <ul>
+                <li>担当者への通知とお客さまへの自動返信</li>
+                <li>Slackへの通知</li>
+              </ul>
+              <div class="links"><a class="primary" href="https://nmiyajim.booth.pm/items/9244885" target="_blank" rel="noopener">テンプレートを見る</a></div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="thumb sheet"><span class="icon" aria-hidden="true">🧾</span></div>
+            <div class="body">
+              <div class="tags"><span class="tag">スプレッドシート</span><span class="tag">フリーランス向け</span></div>
+              <h3>見積書・請求書メーカー</h3>
+              <p>インボイス制度の端数処理、軽減税率、源泉徴収を自動で計算します。</p>
+              <div class="links"><a class="primary" href="https://nmiyajim.booth.pm/items/9244133" target="_blank" rel="noopener">テンプレートを見る</a></div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="thumb sheet"><span class="icon" aria-hidden="true">🗂️</span></div>
+            <div class="body">
+              <div class="tags"><span class="tag">スプレッドシート</span><span class="tag">副業向け</span></div>
+              <h3>応募・案件管理シート</h3>
+              <p>クラウドソーシングの応募と案件を記録し、採用率と実質の時給を自動で集計します。</p>
+              <div class="links"><a class="primary" href="https://nmiyajim.booth.pm/items/9244129" target="_blank" rel="noopener">テンプレートを見る</a></div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <section id="services" style="background:#fff">
+      <div class="wrap">
+        <h2>お受けしているお仕事</h2>
+        <p class="sec-lead">ココナラで出品しています。内容が合うか分からない場合も、メッセージでお気軽にご相談ください。</p>
+        <ul class="services">
+          <li><a href="https://coconala.com/services/4573177" target="_blank" rel="noopener">Googleフォームの受付を自動化<span>自動返信・担当者への通知・受付一覧</span></a></li>
+          <li><a href="https://coconala.com/services/4573540" target="_blank" rel="noopener">Webサイト・LPの修正<span>文字・画像の差し替え、表示崩れ、スマホ対応</span></a></li>
+          <li><a href="https://coconala.com/services/4573546" target="_blank" rel="noopener">データ整理をPythonで自動化<span>CSV・Excelの整形・結合・一括変換</span></a></li>
+          <li><a href="https://coconala.com/services/4573555" target="_blank" rel="noopener">業務で使えるAIプロンプト作成<span>メール・議事録・資料作りの指示文</span></a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="policy">
+      <div class="wrap">
+        <h2>進め方とご連絡について</h2>
+        <div class="policy">
+          <ul>
+            <li>作業の前に「どうなれば完成か」を確認してから始めます</li>
+            <li>まず小さく作ってご確認いただき、そのあと全体を仕上げます</li>
+            <li>やり取りはメッセージのみです（通話・ビデオ通話はしていません）</li>
+            <li>平日は夜、土日は日中に対応します</li>
+          </ul>
+          <div class="contact">
+            <a href="https://coconala.com/users/2282060" target="_blank" rel="noopener">ココナラのプロフィール</a>
+            <a class="cw" href="https://crowdworks.jp/public/employees/4493141" target="_blank" rel="noopener">クラウドワークスのプロフィール</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>© みやじま</footer>
+</body>
+</html>
