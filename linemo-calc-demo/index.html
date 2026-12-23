@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>特典比較シミュレーター（提案用デモ）</title>
+<style>
+  body{margin:0;background:#f3f4f6;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;color:#222}
+  .demo-wrap{max-width:420px;margin:0 auto;padding:16px 12px 40px}
+  .demo-note{font-size:12px;color:#666;line-height:1.6;margin:0 0 10px}
+</style>
+</head>
+<body>
+<div class="demo-wrap">
+<p class="demo-note">提案用のデモです（記事本文に入れた想定）。数値は依頼文の例を使っており、「ベストプランV × 他社から乗り換え」以外は仮の数値です。</p>
+
+<!-- ▼▼ ここから記事本文に貼り付ける部分（CSS・JSはこのブロックの中だけで完結） ▼▼ -->
+<div id="lmc" class="lmc">
+<style>
+  .lmc{--lmc-main:#00b900;--lmc-sub:#ff3c3c;--lmc-ink:#222;--lmc-line:#e5e7eb;box-sizing:border-box;max-width:420px;margin:0 auto;background:#fff;border:1px solid var(--lmc-line);border-radius:14px;padding:14px;font-size:14px;line-height:1.5;color:var(--lmc-ink)}
+  .lmc *{box-sizing:border-box}
+  .lmc-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:0 0 10px}
+  .lmc-title{font-size:16px;font-weight:700;margin:0}
+  .lmc-period{font-size:12px;color:#666;white-space:nowrap}
+  .lmc-row{display:flex;gap:6px;margin:0 0 8px}
+  .lmc-label{font-size:11px;color:#666;margin:0 0 3px}
+  .lmc-seg{flex:1;padding:9px 4px;border:2px solid var(--lmc-line);border-radius:10px;background:#fff;font-size:14px;font-weight:700;color:#555;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .lmc-seg[aria-pressed="true"]{border-color:var(--lmc-main);background:#effbef;color:#0a7a0a}
+  .lmc-verdict{margin:10px 0 8px;padding:9px 10px;border-radius:10px;background:#fff7e6;font-weight:700;font-size:15px;text-align:center}
+  .lmc-verdict b{color:var(--lmc-sub);font-size:18px}
+  .lmc-cols{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .lmc-col{border:2px solid var(--lmc-line);border-radius:12px;padding:8px;display:flex;flex-direction:column}
+  .lmc-col.is-win{border-color:var(--lmc-sub);box-shadow:0 0 0 2px #ffe1e1 inset}
+  .lmc-colname{font-size:12px;font-weight:700;display:flex;justify-content:space-between;align-items:center}
+  .lmc-badge{font-size:10px;background:var(--lmc-sub);color:#fff;border-radius:999px;padding:1px 7px;visibility:hidden}
+  .lmc-col.is-win .lmc-badge{visibility:visible}
+  .lmc-total{font-size:22px;font-weight:800;margin:2px 0 4px;letter-spacing:-.02em}
+  .lmc-total small{font-size:11px;font-weight:600}
+  .lmc-list{list-style:none;margin:0 0 8px;padding:6px 0 0;border-top:1px dashed var(--lmc-line);font-size:11.5px;flex:1}
+  .lmc-list li{display:flex;justify-content:space-between;gap:4px;padding:1px 0}
+  .lmc-list .is-none{color:#999}
+  .lmc-btn{display:block;text-align:center;padding:10px 4px;border-radius:999px;background:#9ca3af;color:#fff!important;font-weight:700;font-size:13px;text-decoration:none!important}
+  .lmc-col.is-win .lmc-btn{background:var(--lmc-sub)}
+  .lmc-foot{font-size:10.5px;color:#888;margin:8px 0 0}
+</style>
+
+<div class="lmc-head">
+  <p class="lmc-title">公式と紹介、どっちがお得？</p>
+  <span class="lmc-period" id="lmc-period"></span>
+</div>
+
+<div class="lmc-label">契約方法</div>
+<div class="lmc-row" data-group="contract">
+  <button type="button" class="lmc-seg" data-value="mnp">他社から乗り換え</button>
+  <button type="button" class="lmc-seg" data-value="new">新規契約</button>
+</div>
+<div class="lmc-label">プラン</div>
+<div class="lmc-row" data-group="plan">
+  <button type="button" class="lmc-seg" data-value="best">ベストプラン</button>
+  <button type="button" class="lmc-seg" data-value="bestv">ベストプランV</button>
+</div>
+
+<div class="lmc-verdict" id="lmc-verdict" aria-live="polite"></div>
+
+<div class="lmc-cols">
+  <div class="lmc-col" id="lmc-col-official">
+    <div class="lmc-colname">公式経由<span class="lmc-badge">お得</span></div>
+    <div class="lmc-total" id="lmc-total-official"></div>
+    <ul class="lmc-list" id="lmc-list-official"></ul>
+    <a class="lmc-btn" id="lmc-btn-official" href="#" rel="nofollow sponsored">公式で申し込む</a>
+  </div>
+  <div class="lmc-col" id="lmc-col-referral">
+    <div class="lmc-colname">紹介経由<span class="lmc-badge">お得</span></div>
+    <div class="lmc-total" id="lmc-total-referral"></div>
+    <ul class="lmc-list" id="lmc-list-referral"></ul>
+    <a class="lmc-btn" id="lmc-btn-referral" href="#" rel="nofollow sponsored">紹介で申し込む</a>
+  </div>
+</div>
+<p class="lmc-foot" id="lmc-foot"></p>
+
+<script>
+(function(){
+  /* =========================================================
+     ここだけ書き換えれば、期間・特典額・リンクを更新できます。
+     value：金額（円）。0 の行は「対象外」などの note を表示。
+     期間は today の日付で自動的に切り替わります。
+     ========================================================= */
+  var LMC_DATA = {
+    links: { official: "#official", referral: "#referral" },
+    periods: [
+      {
+        start: "2026-12-14", end: "2026-12-24", label: "12/14〜12/24",
+        official: {
+          mnp_bestv: [ {label:"PayPayポイント", value:12000}, {label:"基本料2カ月0円", value:5940}, {label:"事務手数料", value:0, note:"有料"} ],
+          mnp_best:  [ {label:"PayPayポイント", value:10000}, {label:"事務手数料", value:0, note:"有料"} ],
+          new_bestv: [ {label:"PayPayポイント", value:6000},  {label:"基本料2カ月0円", value:5940}, {label:"事務手数料", value:0, note:"有料"} ],
+          new_best:  [ {label:"PayPayポイント", value:3000},  {label:"事務手数料", value:0, note:"有料"} ]
+        },
+        referral: {
+          mnp_bestv: [ {label:"PayPayポイント", value:14000}, {label:"事務手数料無料", value:3850}, {label:"V基本料2カ月0円", value:0, note:"併用不可"} ],
+          mnp_best:  [ {label:"PayPayポイント", value:10000}, {label:"事務手数料無料", value:3850} ],
+          new_bestv: [ {label:"PayPayポイント", value:8000},  {label:"事務手数料無料", value:3850} ],
+          new_best:  [ {label:"PayPayポイント", value:5000},  {label:"事務手数料無料", value:3850} ]
+        }
+      },
+      {
+        start: "2026-12-25", end: "2027-01-11", label: "12/25〜1/11",
+        official: {
+          mnp_bestv: [ {label:"PayPayポイント", value:20000}, {label:"事務手数料無料", value:3850} ],
+          mnp_best:  [ {label:"PayPayポイント", value:12000}, {label:"事務手数料無料", value:3850} ],
+          new_bestv: [ {label:"PayPayポイント", value:10000}, {label:"事務手数料無料", value:3850} ],
+          new_best:  [ {label:"PayPayポイント", value:5000},  {label:"事務手数料無料", value:3850} ]
+        },
+        referral: {
+          mnp_bestv: [ {label:"PayPayポイント", value:14000}, {label:"事務手数料", value:0, note:"有料"} ],
+          mnp_best:  [ {label:"PayPayポイント", value:10000}, {label:"事務手数料", value:0, note:"有料"} ],
+          new_bestv: [ {label:"PayPayポイント", value:8000},  {label:"事務手数料", value:0, note:"有料"} ],
+          new_best:  [ {label:"PayPayポイント", value:5000},  {label:"事務手数料", value:0, note:"有料"} ]
+        }
+      }
+    ],
+    footnote: "※特典は「円相当」で比較しています。最新の条件は各申込ページでご確認ください。"
+  };
+  /* ========================================================= */
+
+  var root = document.getElementById("lmc");
+  if (!root) return;
+  var state = { contract: "mnp", plan: "bestv" };
+  var yen = function(n){ return n.toLocaleString("ja-JP"); };
+  var $ = function(id){ return root.querySelector("#" + id); };
+
+  function currentPeriod(){
+    var params = new URLSearchParams(location.search);
+    var today = params.get("lmc_date") || new Date().toISOString().slice(0,10);
+    var p = LMC_DATA.periods;
+    for (var i = 0; i < p.length; i++) { if (today >= p[i].start && today <= p[i].end) return p[i]; }
+    return p[p.length - 1];
+  }
+
+  function render(){
+    var period = currentPeriod();
+    var key = state.contract + "_" + state.plan;
+    var sums = {};
+    ["official","referral"].forEach(function(side){
+      var items = period[side][key] || [];
+      var sum = 0, html = "";
+      items.forEach(function(it){
+        sum += it.value;
+        html += it.value
+          ? "<li><span>" + it.label + "</span><span>" + yen(it.value) + "円</span></li>"
+          : "<li class='is-none'><span>" + it.label + "</span><span>" + (it.note || "対象外") + "</span></li>";
+      });
+      sums[side] = sum;
+      $("lmc-total-" + side).innerHTML = yen(sum) + "<small>円相当</small>";
+      $("lmc-list-" + side).innerHTML = html;
+      $("lmc-btn-" + side).href = LMC_DATA.links[side];
+    });
+    var diff = sums.official - sums.referral;
+    var win = diff >= 0 ? "official" : "referral";
+    $("lmc-col-official").classList.toggle("is-win", diff > 0);
+    $("lmc-col-referral").classList.toggle("is-win", diff < 0);
+    $("lmc-verdict").innerHTML = diff === 0
+      ? "どちらも同じ特典額です"
+      : (win === "official" ? "公式経由" : "紹介経由") + "のほうが <b>" + yen(Math.abs(diff)) + "円</b> 相当お得";
+    $("lmc-period").textContent = period.label + " の特典";
+    $("lmc-foot").textContent = LMC_DATA.footnote;
+    root.querySelectorAll(".lmc-row").forEach(function(row){
+      row.querySelectorAll(".lmc-seg").forEach(function(b){
+        b.setAttribute("aria-pressed", b.dataset.value === state[row.dataset.group] ? "true" : "false");
+      });
+    });
+  }
+
+  root.addEventListener("click", function(e){
+    var b = e.target.closest(".lmc-seg");
+    if (!b) return;
+    state[b.parentNode.dataset.group] = b.dataset.value;
+    render();
+  });
+  render();
+})();
+</script>
+</div>
+<!-- ▲▲ 貼り付ける部分ここまで ▲▲ -->
+
+<p class="demo-note" style="margin-top:14px">期間の切り替えの確認用：
+<a href="?lmc_date=2026-12-20">12/14〜12/24の表示</a> ／ <a href="?lmc_date=2026-12-26">12/25〜1/11の表示</a></p>
+</div>
+</body>
+</html>
